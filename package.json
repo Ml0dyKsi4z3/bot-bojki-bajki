@@ -1,0 +1,16 @@
+{
+  "name": "bojki-bajki-bot",
+  "version": "1.0.0",
+  "description": "Bajka – bot dla serwera Bójki Bajki: skrzynki dla nowych, moderacja, levele i panel w przeglądarce",
+  "private": true,
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "discord.js": "^14.16.3"
+  }
+}
