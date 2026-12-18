@@ -1,7 +1,7 @@
 // crates.js: nowa kategoria „Skrzynki” w panelu – przegląd, ustawienia i embed w osobnych, estetycznych podstronach.
 // Samodzielny moduł: web.js woła web(), panelpro.js dostaje nowe menu (patch-crates.js). Stare adresy (/settings, /send-embed...) nadal działają.
-const db = require('./db');
-const { isTradeLink } = require('./trade');
+const db = require('../core/db.js');
+const { isTradeLink } = require('../core/trade.js');
 
 const CSS = `<style>
 .cx{display:grid;gap:18px}

@@ -1,8 +1,8 @@
 // winners.js: strona „Wygrani” (Do wysłania / Wysłane skrzynki, cofanie wygranych) oraz „Testy bota”.
 const crypto = require('node:crypto');
-const db = require('./db');
-const { isTradeLink } = require('./trade');
-const { roll } = require('./claim');
+const db = require('../core/db.js');
+const { isTradeLink } = require('../core/trade.js');
+const { roll } = require('./claim.js');
 const { EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle } = require('discord.js');
 
 let client = null;

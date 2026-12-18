@@ -2,7 +2,7 @@
 // Można planować giveaway z wyprzedzeniem (np. jeden dziś, drugi jutro) oraz całe serie.
 // Moduł jest samodzielny: index.js woła start() i onButton(), web.js woła web().
 const crypto = require('node:crypto');
-const db = require('./db');
+const db = require('../core/db.js');
 const { EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle, MessageFlags } = require('discord.js');
 
 const TIERS = [5, 10, 20, 50, 100]; // dostępne nominały (zł) – zmień tutaj, jeśli chcesz inne

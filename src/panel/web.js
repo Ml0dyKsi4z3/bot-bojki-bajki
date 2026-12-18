@@ -8,12 +8,12 @@
 //   ctx.resolveUsername(id)   -> Promise<string|null>
 const http = require('node:http');
 const crypto = require('node:crypto');
-const db = require('./db');
-const { isTradeLink } = require('./trade');
-const accounts = require('./accounts');
+const db = require('../core/db.js');
+const { isTradeLink } = require('../core/trade.js');
+const accounts = require('./accounts.js');
 const fs = require('node:fs');
 const nodePath = require('node:path');
-const BG_DIR = nodePath.join(process.env.DATA_DIR || nodePath.join(__dirname, 'data'), 'backgrounds'); // wgrane tła (w wolumenie)
+const BG_DIR = nodePath.join(process.env.DATA_DIR || nodePath.join(__dirname, '..', '..', 'data'), 'backgrounds'); // wgrane tła (w wolumenie)
 const MAX_UPLOAD = 5 * 1024 * 1024;
 const BG_FILE_RE = /^[a-f0-9]{24}\.(jpg|png|gif|webp)$/;
 const BG_TYPES = { jpg: 'image/jpeg', png: 'image/png', gif: 'image/gif', webp: 'image/webp' };
@@ -119,7 +119,7 @@ function send(res, status, body, headers = {}) {
   }
   // nowy wygląd panelu (uitheme.js): doklejany do każdej strony HTML tuż przed </head>
   if (typeof body === 'string' && body.includes('</head>') && !body.includes('id="ui-pro"') && !body.includes('id="proui"')) {
-    body = body.replace('</head>', () => `${require('./uitheme').css()}</head>`);
+    body = body.replace('</head>', () => `${require('../themes/uitheme.js').css()}</head>`);
   }
   res.writeHead(status, { 'Content-Type': 'text/html; charset=utf-8', ...SEC_HEADERS, 'Content-Security-Policy': cspHeader(), ...headers });
   res.end(body);
@@ -210,7 +210,7 @@ function rebrand(html) {
 }
 
 function page(title, content, opts = {}) {
-  return rebrand(require('./panelpro').decorate(pageBase(title, content, opts), opts.session)); // menu w kategoriach
+  return rebrand(require('./panelpro.js').decorate(pageBase(title, content, opts), opts.session)); // menu w kategoriach
 }
 
 function pageBase(title, content, { session, flash, refresh } = {}) {
@@ -244,17 +244,17 @@ const options = (items, selected, emptyLabel, prefix = '') =>
 function startWeb(ctx, { password, port, host, secureCookie, trustProxy }) {
   const gid = ctx.guildId;
   GID = gid;
-  const gw = require('./giveaways').web({ page, esc, options, fmtDate, ctx, gid });
-  const pp = require('./panelpro').web({ page, esc, options, fmtDate, ctx, gid });
-  const eb = require('./embedbuttons').web({ esc, options, ctx, gid });
-  const wn = require('./winners').web({ page, esc, options, fmtDate, ctx, gid });
-  const dash = require('./dashboard').web({ page, esc, fmtDate, gid });
-  const md = require('./modpanel').web({ page, esc, options, fmtDate, ctx, gid });
-  const crt = require('./crates').web({ page, esc, options, fmtDate, ctx, gid });
-  const kit = require('./kitpanel').web({ page, esc, options, fmtDate, ctx, gid });
-  const ig = require('./inviteguard').web({ page, esc, options, fmtDate, ctx, gid });
-  const vn = require('./vanity').web({ page, esc, fmtDate, gid });
-  const ogr = require('./ogr').web({ page, esc, fmtDate, gid });
+  const gw = require('../economy/giveaways.js').web({ page, esc, options, fmtDate, ctx, gid });
+  const pp = require('./panelpro.js').web({ page, esc, options, fmtDate, ctx, gid });
+  const eb = require('./embedbuttons.js').web({ esc, options, ctx, gid });
+  const wn = require('../economy/winners.js').web({ page, esc, options, fmtDate, ctx, gid });
+  const dash = require('./dashboard.js').web({ page, esc, fmtDate, gid });
+  const md = require('../moderation/modpanel.js').web({ page, esc, options, fmtDate, ctx, gid });
+  const crt = require('../economy/crates.js').web({ page, esc, options, fmtDate, ctx, gid });
+  const kit = require('./kitpanel.js').web({ page, esc, options, fmtDate, ctx, gid });
+  const ig = require('../discord/inviteguard.js').web({ page, esc, options, fmtDate, ctx, gid });
+  const vn = require('./vanity.js').web({ page, esc, fmtDate, gid });
+  const ogr = require('./ogr.js').web({ page, esc, fmtDate, gid });
   if (accounts.bootstrap(gid, password)) console.log('[panel] utworzono konto „admin” (hasło z ADMIN_PASSWORD). Kolejne konta dodasz w panelu → Konta.');
 
   setInterval(() => {
@@ -907,20 +907,20 @@ function startWeb(ctx, { password, port, host, secureCookie, trustProxy }) {
     if (path === '/healthz') return send(res, 200, 'ok', { 'Content-Type': 'text/plain' });
 
     if (path === '/auth/discord') {
-      const dc = require('./dclogin');
+      const dc = require('./dclogin.js');
       if (!dc.enabled()) return send(res, 501, 'Logowanie przez Discord nie jest skonfigurowane.', { 'Content-Type': 'text/plain' });
       const state = crypto.randomBytes(16).toString('hex');
       return redirect(res, dc.authUrl(state));
     }
     if (path === '/auth/discord/callback') {
-      const dc = require('./dclogin');
+      const dc = require('./dclogin.js');
       if (!dc.enabled()) return send(res, 501, 'Logowanie przez Discord nie jest skonfigurowane.', { 'Content-Type': 'text/plain' });
       const code = url.searchParams.get('code');
       if (!code) return send(res, 400, 'Brak kodu od Discorda.', { 'Content-Type': 'text/plain' });
       const u = await dc.exchange(code).catch(() => null);
       if (!u) return send(res, 401, 'Nie udało się zalogować przez Discord.', { 'Content-Type': 'text/plain' });
       // mapowanie Discord ID -> konto panelowe: jeśli nie ma, tworzymy z rolą mod
-      const accounts = require('./accounts');
+      const accounts = require('./accounts.js');
       let acct = accounts.verifyByDiscordId ? accounts.verifyByDiscordId(gid, u.id) : null;
       if (!acct) {
         const name = `dc_${u.id}`;
@@ -1088,7 +1088,7 @@ function startWeb(ctx, { password, port, host, secureCookie, trustProxy }) {
     }
     if (path === '/customize/xmas') {
       if (session.role !== 'admin') return back(res, '/', false, 'Brak uprawnień – ta akcja wymaga konta administratora.');
-      const r = require('./xmas').save(form);
+      const r = require('../themes/xmas.js').save(form);
       return back(res, '/customize', r.ok, r.msg);
     }
     if (path.startsWith('/winners/') || path.startsWith('/tests/')) {
@@ -1373,7 +1373,7 @@ function startWeb(ctx, { password, port, host, secureCookie, trustProxy }) {
 
   const server = http.createServer(async (req, res) => {
     try {
-      await require('./proui').run(req.url, () => handle(req, res)); // zapamiętuje ścieżkę do podświetlania aktywnej strony w menu
+      await require('./proui.js').run(req.url, () => handle(req, res)); // zapamiętuje ścieżkę do podświetlania aktywnej strony w menu
     } catch (err) {
       if (err.status === 413) console.warn(`[panel] odrzucono zbyt duże żądanie (${req.socket.remoteAddress})`);
       else console.error('[panel] błąd:', err);

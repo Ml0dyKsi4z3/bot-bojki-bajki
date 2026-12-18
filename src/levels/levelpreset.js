@@ -1,7 +1,7 @@
 // levelpreset.js: gotowe ustawienia systemu leveli „jednym kliknięciem” + import własnego pliku JSON w panelu.
 // Import tworzy brakujące role-nagrody (po nazwie), ustawia krzywą XP, nagrody, głosowe, ogłoszenia i rangę 100+.
-const db = require('./db');
-const levels = require('./levels');
+const db = require('../core/db.js');
+const levels = require('./levels.js');
 
 let client = null;
 let gid = null;
@@ -204,7 +204,7 @@ async function applyPreset(raw, { sync = true } = {}) {
   if (sync) {
     levels.syncAll().then((r) => console.log(`[levele] preset: role nałożone (${r.done} osób, zmian: ${r.changed})`)).catch((e) => console.warn('[levele] preset sync:', short(e)));
     try {
-      require('./levelcard').scan().catch(() => {});
+      require('./levelcard.js').scan().catch(() => {});
     } catch {
       /* brak modułu karty */
     }

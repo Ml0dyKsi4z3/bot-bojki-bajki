@@ -15,8 +15,8 @@ const PASSWORD = process.env.DEMO_PASSWORD || 'bajka-demo';
 const PORT = Number(process.env.DEMO_PORT) || 3000;
 const HOST = '127.0.0.1';
 
-const db = require('./db');
-const accounts = require('./accounts');
+const db = require('../src/core/db.js');
+const accounts = require('../src/panel/accounts.js');
 
 const now = Date.now();
 const MIN = 60_000;
@@ -123,7 +123,7 @@ g.mod.nextCase = 5;
 g.mod.notes = {};
 
 // Levele (konfiguracja + XP graczy)
-const levels = require('./levels');
+const levels = require('../src/levels/levels.js');
 s.levels = {
   ...(s.levels || {}),
   enabled: true,
@@ -237,10 +237,10 @@ const fakeClient = {
   application: { commands: { set: async () => {} } },
 };
 
-const moderation = require('./moderation');
-const dashboard = require('./dashboard');
-const winners = require('./winners');
-const panelpro = require('./panelpro');
+const moderation = require('../src/moderation/moderation.js');
+const dashboard = require('../src/panel/dashboard.js');
+const winners = require('../src/economy/winners.js');
+const panelpro = require('../src/panel/panelpro.js');
 
 moderation.start({ client: fakeClient, guildId: GID });
 levels.start({ client: fakeClient, guildId: GID });
@@ -249,7 +249,7 @@ winners.start({ client: fakeClient, guildId: GID });
 panelpro.start({ client: fakeClient, guildId: GID });
 
 // ---------- start panelu ----------
-require('./web').startWeb(
+require('../src/panel/web.js').startWeb(
   {
     guildId: GID,
     listChannels: async () => CHANNELS,

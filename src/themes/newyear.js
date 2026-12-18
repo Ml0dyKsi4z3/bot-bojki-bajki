@@ -1,7 +1,7 @@
 // newyear.js: motyw noworoczny (obok świątecznego z xmas.js) – czysty CSS, bez skryptów (panel ma CSP bez JS).
 // Konfetti, sztuczne ognie, złoto-granatowa paleta, girlanda z gwiazd, baner i odliczanie do północy na żywo.
 // xmas.js deleguje tu: wybór motywu (ręczny lub według dat), wstrzykiwanie, kartę ustawień i zapis.
-const db = require('./db');
+const db = require('../core/db.js');
 
 const TZ = process.env.TZ || 'Europe/Warsaw';
 const GID = () => process.env.GUILD_ID ?? '';
@@ -213,7 +213,7 @@ function card(session, esc, c, active) {
     <h2 style="margin-top:24px">🎆 Noworoczny</h2>
     ${toggle('ny_confetti', x.ny_confetti, 'Spadające konfetti')}${toggle('ny_fireworks', x.ny_fireworks, 'Sztuczne ognie w tle')}${toggle('ny_garland', x.ny_garland, 'Girlanda z gwiazd na górze')}${toggle('ny_palette', x.ny_palette, 'Złoto-granatowe kolory')}${toggle('ny_banner', x.ny_banner, 'Baner „Szczęśliwego Nowego Roku” na górze')}${toggle('ny_countdown', x.ny_countdown, 'Odliczanie do północy 1 stycznia (na żywo)')}${toggle('ny_emoji', x.ny_emoji, 'Ozdoby 🎆 🥂 przy tytule')}
     <span class="hint">Animacje wyłączają się same u osób, które mają w systemie włączone „ogranicz ruch”. Odliczanie na żywo wymaga nowszej przeglądarki (Chrome/Edge 125+, Firefox 118+, Safari 15.4+); w starszych pokazuje czas z chwili załadowania strony.</span>
-    ${require('./holidays').section(x, esc)}
+    ${require('./holidays.js').section(x, esc)}
     <div style="margin-top:16px"><button>Zapisz motyw</button></div></form>`;
 }
 
@@ -224,7 +224,7 @@ function saveExtra(form) {
   x.theme = THEMES.includes(form.get('theme')) ? form.get('theme') : 'auto';
   x.xm_countdown = form.get('xm_countdown') === '1';
   for (const k of ['ny_confetti', 'ny_garland', 'ny_palette', 'ny_emoji', 'ny_fireworks', 'ny_banner', 'ny_countdown']) x[k] = form.get(k) === '1';
-  require('./holidays').saveExtra(form, x);
+  require('./holidays.js').saveExtra(form, x);
   db.save();
 }
 

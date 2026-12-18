@@ -1,5 +1,5 @@
 // vanity.js: strona panelu „Link vanity” – kto wszedł przez discord.gg/<twój-link> (dane z Invite Trackera).
-const db = require('./db');
+const db = require('../core/db.js');
 
 function web({ page, esc, fmtDate, gid }) {
   const dur = (ms) => (ms < 60_000 ? `${Math.max(1, Math.round(ms / 1000))} s` : ms < 3_600_000 ? `${Math.round(ms / 60_000)} min` : `${(ms / 3_600_000).toFixed(1)} h`);

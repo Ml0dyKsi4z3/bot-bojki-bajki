@@ -1,6 +1,6 @@
 // serverlogs.js: logi serwerowe (wiadomości, członkowie, role, kanały, serwer, bany, głosowe).
 // Bez uprzywilejowanego intentu Message Content logujemy METADANE (kto, gdzie, kiedy) – nie treść wiadomości.
-const db = require('./db');
+const db = require('../core/db.js');
 const { Events, EmbedBuilder, AuditLogEvent, ChannelType } = require('discord.js');
 
 let client = null;
@@ -90,7 +90,7 @@ const who = (ex) => (ex?.user ? usr(ex.user) : '*nie ustalono*');
 
 function recentCase(userId, types, ms = 60_000) {
   try {
-    return require('./moderation').data().cases.some((c) => c.userId === userId && types.includes(c.type) && Date.now() - c.createdAt < ms);
+    return require('../moderation/moderation.js').data().cases.some((c) => c.userId === userId && types.includes(c.type) && Date.now() - c.createdAt < ms);
   } catch {
     return false;
   }

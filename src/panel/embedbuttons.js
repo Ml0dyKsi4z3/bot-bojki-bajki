@@ -1,6 +1,6 @@
 // embedbuttons.js: przyciski pod embedami z biblioteki (embed builder): linki, nadawanie ról, odpowiedzi i inne embedy.
 // Działa „obok” panelpro.js: formularz embeda dostaje sekcję „Przyciski”, a po zapisie/wysłaniu bot dokłada przyciski do wysłanych wiadomości.
-const db = require('./db');
+const db = require('../core/db.js');
 const {
   Events,
   EmbedBuilder,

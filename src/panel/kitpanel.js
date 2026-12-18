@@ -1,8 +1,8 @@
 // kitpanel.js: strony panelu dla logów serwerowych (/logs), leveli (/levels...) i funkcji podstawowych (/basics).
-const db = require('./db');
-const logs = require('./serverlogs');
-const levels = require('./levels');
-const basics = require('./basics');
+const db = require('../core/db.js');
+const logs = require('../discord/serverlogs.js');
+const levels = require('../levels/levels.js');
+const basics = require('../discord/basics.js');
 
 const PAGE = 25;
 const SNOWFLAKE = /^\d{15,22}$/;
@@ -167,8 +167,8 @@ function web({ page, esc, options, fmtDate, ctx, gid }) {
         <span class="hint">Np. boosterzy ×1.5. Działa najwyższy pasujący mnożnik.</span></section>
       <section class="card"><h2>🚫 Wyjątki</h2><div class="grid"><div><label>Kanały tekstowe bez XP</label>${multiSel(channels, c.ignoredChannels, 'ignoredChannels')}</div><div><label>Role bez XP</label>${multiSel(roles, c.ignoredRoles, 'ignoredRoles')}</div></div></section>
       <div style="margin:4px 0 20px"><button>Zapisz ustawienia leveli</button></div></form>
-      ${require('./levelcard').milestoneCard(session, esc)}
-      ${require('./levelpreset').presetCard(session, esc)}
+      ${require('../levels/levelcard.js').milestoneCard(session, esc)}
+      ${require('../levels/levelpreset.js').presetCard(session, esc)}
       <section class="card"><h2>📐 Tabela poziomów</h2><div class="scroll"><table><thead><tr><th>Poziom</th><th>Łącznie XP</th></tr></thead><tbody>${preview}</tbody></table></div><p class="muted">Z poziomu n na n+1 potrzeba ${(() => { const k = levels.cfg().curve ?? { a: 5, b: 50, c: 100 }; return `${k.a}n² + ${k.b}n + ${k.c}`; })()} XP.</p></section>`,
       { session, flash },
     );
@@ -343,10 +343,10 @@ function web({ page, esc, options, fmtDate, ctx, gid }) {
         return ok(`${u.name ?? id}: ${before} → ${r.xp} XP (poziom ${r.after}).`, back);
       }
       case '/levels/milestone':
-        return require('./levelcard').saveMilestone(form);
+        return require('../levels/levelcard.js').saveMilestone(form);
       case '/levels/preset':
       case '/levels/preset/undo':
-        return await require('./levelpreset').handle(path, form);
+        return await require('../levels/levelpreset.js').handle(path, form);
       case '/levels/event': {
         const c = levels.cfg();
         if (form.get('off') === '1') {

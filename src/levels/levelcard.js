@@ -1,8 +1,8 @@
 // levelcard.js: komenda /3lvl (karta użytkownika z paskiem postępu) + automatyczna ranga po przekroczeniu zadanego poziomu (domyślnie 100).
 // Pasek postępu jest generowanym na bieżąco obrazkiem PNG (czysty Node.js – bez dodatkowych paczek i bez czcionek systemowych).
 const zlib = require('node:zlib');
-const db = require('./db');
-const levels = require('./levels');
+const db = require('../core/db.js');
+const levels = require('./levels.js');
 const { Events, EmbedBuilder, SlashCommandBuilder, InteractionContextType, MessageFlags } = require('discord.js');
 
 let client = null;

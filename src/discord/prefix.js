@@ -190,7 +190,7 @@ async function cmdLevelconfig(message, text, levels, save) {
       const mult = num(val(1), 0.1, 100);
       let ms = null;
       try {
-        ms = require('./moderation').parseDuration(val(2));
+        ms = require('../moderation/moderation.js').parseDuration(val(2));
       } catch {
         ms = null;
       }
@@ -207,7 +207,7 @@ async function cmdLevelconfig(message, text, levels, save) {
 async function cmdLevel(message, name, rest) {
   let levels;
   try {
-    levels = require('./levels');
+    levels = require('../levels/levels.js');
   } catch {
     return;
   }
@@ -322,7 +322,7 @@ const lastLvl = new Map(); // prosty anty-spam dla 3lvl
 async function cmdLvl(message, rest) {
   let lc;
   try {
-    lc = require('./levelcard');
+    lc = require('../levels/levelcard.js');
   } catch {
     return;
   }
@@ -393,7 +393,7 @@ async function onMessage(message) {
   }
   let mod;
   try {
-    mod = require('./moderation');
+    mod = require('../moderation/moderation.js');
   } catch {
     return;
   }

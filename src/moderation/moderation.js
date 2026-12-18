@@ -1,6 +1,6 @@
 // moderation.js: system moderacji (ban, tempban, unban, kick, warn, timeout, notatki, purge, slowmode, lock)
 // + komendy slash + wspólna logika dla panelu WWW (modpanel.js).
-const db = require('./db');
+const db = require('../core/db.js');
 const {
   Events,
   EmbedBuilder,

@@ -1,5 +1,5 @@
 // ogr.js: panel OGR – statystyki serwera Discord i bota w jednym miejscu.
-const db=require('./db');
+const db=require('../core/db.js');
 let client=null;let guildId=null;
 function start(opts){client=opts.client;guildId=opts.guildId;}
 function web({page,esc,fmtDate,gid}){

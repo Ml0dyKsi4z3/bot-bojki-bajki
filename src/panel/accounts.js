@@ -1,6 +1,6 @@
 // Konta do panelu (login + hasło, role: admin / mod). Hasła: scrypt + sól, zapis w db.json.
 const crypto = require('node:crypto');
-const db = require('./db');
+const db = require('../core/db.js');
 
 const NAME_RE = /^[a-z][a-z0-9_.-]{2,23}$/; // zaczyna się od litery (blokuje np. „__proto__”)
 const ROLES = ['admin', 'mod'];

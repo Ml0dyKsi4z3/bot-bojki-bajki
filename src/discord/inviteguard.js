@@ -1,5 +1,5 @@
 // inviteguard.js: strona panelu „Ochrona zaproszeń” – ustawienia anty-fake i lista podejrzanych zapraszających.
-const db = require('./db');
+const db = require('../core/db.js');
 
 function web({ page, esc, options, fmtDate, ctx, gid }) {
   const DEFAULTS = { fakeMinutes: 30, fakeFlagAt: 3, fakeAlerts: true };

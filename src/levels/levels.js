@@ -1,6 +1,6 @@
 // levels.js: system leveli (XP za wiadomości i czas na kanałach głosowych, nagrody-role, rankingi, komendy).
 // Bez uprzywilejowanego intentu Message Content XP liczymy za każdą wiadomość (z cooldownem), bez oceny długości tekstu.
-const db = require('./db');
+const db = require('../core/db.js');
 const {
   Events,
   EmbedBuilder,

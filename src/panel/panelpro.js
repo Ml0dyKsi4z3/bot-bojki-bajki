@@ -3,13 +3,13 @@
 const crypto = require('node:crypto');
 const fs = require('node:fs');
 const nodePath = require('node:path');
-const db = require('./db');
+const db = require('../core/db.js');
 const { EmbedBuilder } = require('discord.js');
 
 let client = null;
 let guildId = null;
 
-const DATA_DIR = process.env.DATA_DIR || nodePath.join(__dirname, 'data');
+const DATA_DIR = process.env.DATA_DIR || nodePath.join(__dirname, '..', '..', 'data');
 const ICON_DIR = nodePath.join(DATA_DIR, 'favicon');
 const MAX_ICON = 512 * 1024;
 const ICON_FILE_RE = /^icon-[a-f0-9]{16}\.(png|jpg|gif|webp|ico)$/;
@@ -84,11 +84,11 @@ function decorate(html, session) {
   try {
     // nowy układ: boczne menu, pasek górny, spójne style (proui.js); w razie błędu zostaje stare menu
     const admin = session?.role === 'admin';
-    out = require('./proui').apply(out, session, { groups: groups(admin), settings: session ? settingsGroup(admin, session) : null });
+    out = require('./proui.js').apply(out, session, { groups: groups(admin), settings: session ? settingsGroup(admin, session) : null });
   } catch (err) {
     console.warn('proui: błąd układu, zostaje stare menu:', err.message);
   }
-  return require('./xmas').inject(out); // motyw świąteczny (jeśli włączony)
+  return require('../themes/xmas.js').inject(out); // motyw świąteczny (jeśli włączony)
 }
 
 function decorateBase(html, session) {
@@ -431,7 +431,7 @@ function web({ page, esc, options, fmtDate, ctx, gid }) {
           <div><label for="esend">Wyślij po zapisaniu na kanał (opcjonalnie)</label><select id="esend" name="sendTo">${options(channels, '', '— nie wysyłaj —', '#')}</select></div>
         </div>
         <div style="margin-top:20px"><button>${rec ? 'Zapisz zmiany' : 'Zapisz embed'}</button> <button type="submit" formmethod="get" formaction="/embeds/preview" formtarget="_self">👁️ Odśwież podgląd</button> <a href="/embeds">← wróć do listy</a></div>
-      </form>${sentBlock}</div>${require('./embedpreview').card(previewData)}</div>`,
+      </form>${sentBlock}</div>${require('./embedpreview.js').card(previewData)}</div>`,
       { session, flash },
     );
   }
@@ -603,7 +603,7 @@ function web({ page, esc, options, fmtDate, ctx, gid }) {
       </form>`;
   }
 
-  return { get, post, serveFavicon, uploadFavicon, customizeExtra: (session) => customizeExtra(session) + require('./xmas').card(session, esc) };
+  return { get, post, serveFavicon, uploadFavicon, customizeExtra: (session) => customizeExtra(session) + require('../themes/xmas.js').card(session, esc) };
 }
 
 module.exports = { start, web, decorate };

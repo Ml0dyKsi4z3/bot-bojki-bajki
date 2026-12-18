@@ -1,7 +1,7 @@
 // Cała logika „kto może kliknąć i czy wypadła skrzynka”, bez zależności od discord.js
 // (dzięki temu da się ją testować osobno).
 const crypto = require('node:crypto');
-const db = require('./db');
+const db = require('../core/db.js');
 
 const DAY_MS = 86_400_000;
 

@@ -1,11 +1,11 @@
 // dashboard.js: główny dashboard panelu (/dashboard) – przegląd wszystkich modułów bota na jednej stronie.
-const db = require('./db');
+const db = require('../core/db.js');
 
 let client = null;
 let guildId = null;
 let mod = null;
 try {
-  mod = require('./moderation');
+  mod = require('../moderation/moderation.js');
 } catch {
   /* moduł moderacji niezainstalowany – sekcja zostanie pominięta */
 }

@@ -1,6 +1,6 @@
 // modpanel.js: rozbudowany panel moderacji (dashboard, sprawy, gracze, aktywne kary, akcje, ustawienia, eksport CSV).
-const mod = require('./moderation');
-const db = require('./db');
+const mod = require('./moderation.js');
+const db = require('../core/db.js');
 
 const TZ = process.env.TZ || 'Europe/Warsaw';
 const PAGE = 25;

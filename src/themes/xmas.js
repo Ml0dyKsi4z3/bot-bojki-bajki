@@ -1,5 +1,5 @@
 // xmas.js: świąteczny motyw panelu (śnieg, lampki, kolory, czapki ze śniegu) – czysty CSS, bez skryptów (panel ma CSP bez JS).
-const db = require('./db');
+const db = require('../core/db.js');
 
 const GID = () => process.env.GUILD_ID ?? '';
 const TZ = process.env.TZ || 'Europe/Warsaw';
@@ -100,13 +100,13 @@ function inject(html) {
     const c = conf();
     if (typeof html !== 'string' || !html.includes('</head>')) return html;
     // motywy świąt i rocznic (Walentynki, Wielkanoc, 3 Maja, Halloween, urodziny Herbatnika...) – gdy nie trwa motyw świąteczny/noworoczny albo wymuszono motyw
-    const hol = require('./holidays').pick(c, isActive(c));
-    if (hol) return require('./holidays').inject(html, hol, c);
+    const hol = require('./holidays.js').pick(c, isActive(c));
+    if (hol) return require('./holidays.js').inject(html, hol, c);
     if (!isActive(c)) return html;
-    const ny = require('./newyear'); // motyw noworoczny (wybór ręczny lub według dat)
+    const ny = require('./newyear.js'); // motyw noworoczny (wybór ręczny lub według dat)
     if (ny.themeNow(c) === 'newyear') return ny.inject(html, c);
     const { css, markup } = build(c);
-    const cd = c.xm_countdown === false ? { css: '', markup: '' } : require('./xmascount').banner(); // licznik do Wigilii
+    const cd = c.xm_countdown === false ? { css: '', markup: '' } : require('./xmascount.js').banner(); // licznik do Wigilii
     return html.replace('</head>', () => `${css}${cd.css ? `<style id="xmas-count">${cd.css}</style>` : ''}</head>`).replace(/<body[^>]*>/, (m) => m + cd.markup + markup);
   } catch (err) {
     console.warn('xmas: błąd motywu:', err.message);
@@ -117,7 +117,7 @@ function inject(html) {
 /** Karta ustawień na stronie „Wygląd”. */
 function card(session, esc) {
   const c = conf();
-  return require('./newyear').card(session, esc, c, isActive(c));
+  return require('./newyear.js').card(session, esc, c, isActive(c));
 }
 
 function cardClassic(session, esc) {
@@ -147,8 +147,8 @@ function cardClassic(session, esc) {
 
 function save(form) {
   const r = saveClassic(form);
-  require('./newyear').saveExtra(form);
-  if (r.ok) r.msg = require('./newyear').message(form);
+  require('./newyear.js').saveExtra(form);
+  if (r.ok) r.msg = require('./newyear.js').message(form);
   return r;
 }
 

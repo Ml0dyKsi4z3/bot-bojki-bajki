@@ -1,5 +1,5 @@
 // basics.js: powitania/pożegnania, autorole, role z przycisków oraz komendy ogólne (avatar, userinfo, serverinfo, ankieta, ping).
-const db = require('./db');
+const db = require('../core/db.js');
 const {
   Events,
   EmbedBuilder,
