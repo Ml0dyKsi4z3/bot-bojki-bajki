@@ -1,5 +1,5 @@
 // panel-demo.js: panel w przeglądarce na danych demo (BEZ łączenia z Discordem).
-// Uruchomienie:  node panel-demo.js   →  http://127.0.0.1:3000
+// Uruchomienie:  node scripts/panel-demo.js   →  http://127.0.0.1:3000
 // Logowanie:     bajka / bajka-demo   (albo admin / bajka-demo)
 // Dane demo trzymane są w katalogu tymczasowym systemu i tworzone od nowa przy każdym starcie.
 const fs = require('node:fs');
